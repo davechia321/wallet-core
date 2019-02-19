@@ -38,6 +38,10 @@ extern const int8_t b58digits_map[];
 int base58_encode_check(const uint8_t *data, int len, HasherType hasher_type, char *str, int strsize);
 int base58_decode_check(const char *str, HasherType hasher_type, uint8_t *data, int datalen);
 
+bool base58_to_bin(void *bin, size_t *binszp, const char *b58, const char digits[], const int8_t digits_map[]);
+int base58_check(const void *bin, size_t binsz, HasherType hasher_type, const char *base58str, const char digits[]);
+bool base58_encode(char *b58, size_t *b58sz, const void *data, size_t binsz, const char digits[]);
+
 // Private
 bool b58tobin(void *bin, size_t *binszp, const char *b58);
 int b58check(const void *bin, size_t binsz, HasherType hasher_type, const char *base58str);
